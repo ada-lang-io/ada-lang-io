@@ -1,0 +1,54 @@
+---
+sidebar_position: 2
+description: Debug Assembly-level compilation errors
+keywords:
+  - Assembly
+  - Assembler
+  - Compilation
+---
+
+# Debug Assembly-level compilation errors
+
+Seldom when compiling Ada programs you might encounter this error:
+
+```
+Assembler messages:
+Error: ...
+```
+
+It means that GNAT successfully compiled your Ada code into Assembly but Assembler failed to compile Assembly code into object files.
+
+One of the possible reasons is that source files define Assembly code inline, something like this:
+
+```ada
+Asm ("clz %0, %1"
+     "cmp %1, #0"
+     "moveq %0, #32")
+```
+
+In any case, in order to debug this issue you can use this command if you build with Alire:
+
+```sh
+alr build -- -cargs -save-temps -g -fverbose-asm
+```
+
+Or use this command if you build with `gprbuild`:
+
+```sh
+gprbuild -cargs -save-temps -g -fverbose-asm
+```
+
+This will preserve Assembly files and map Assembly code to Ada source files. You can then inspect `.s` files and trace bugs back to the source files. Traces might look something like this:
+
+```asm
+@ faulty_file:44.adb
+clz %0, %1
+cmp %1, #0
+moveq %0, #32
+```
+
+Here's what each flag does:
+- `-cargs` - tells to pass all arguments after this flag to the compiler
+- `-save-temps` - tells to keep `.s` files which are normally deleted after compilation
+- `-g` - tells to map machine code instructions to the source code
+- `-fverbose-asm` - tells to annotate Assembly code with traces to the Ada code
