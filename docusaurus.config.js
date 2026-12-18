@@ -6,7 +6,7 @@ const { themes } = require("prism-react-renderer")
 const gitHubUserName = "ada-lang-io"
 const gitHubProjectName = "ada-lang-io"
 
-const alireDefaultVersion = "v2.1.0"
+const alireDefaultVersion = "v2.1.1"
 const alireGitHubLatestRelease = "https://api.github.com/repos/alire-project/alire/releases/latest"
 
 /** @type {import('@docusaurus/types').Config} */
