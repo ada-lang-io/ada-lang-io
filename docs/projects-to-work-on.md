@@ -211,6 +211,9 @@ For intermediate and seasoned Ada and SPARK users:
   it. Therefore, documentation would be a great starting point for someone
   wanting to get into GTK and Ada. Moreover, the bindings still target GTK3. If
   you are feeling adventurous, you may want to try and help update it to GTK4!
+-- **[GID (Generic Image Decoder)](https://github.com/zertovitch/gid): add support
+  for other image formats like AVIF, WebP. This task could be probably done easily
+  with the help of AI.
 
 ### Web development
 
